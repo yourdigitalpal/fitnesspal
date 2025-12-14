@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FiRefreshCw, FiClock } from "react-icons/fi";
+import { parseMarkdownText } from "@/utils/markdownParser";
 
 interface MotivationalQuoteProps {
   getQuote: () => Promise<string>;
@@ -113,7 +114,9 @@ export default function MotivationalQuote({ getQuote, userData }: MotivationalQu
             <div className="animate-pulse bg-white/20 rounded h-4 w-full" />
           </div>
         ) : (
-          <p className="text-white font-medium leading-relaxed">{quote}</p>
+          <div className="text-white font-medium leading-relaxed space-y-1">
+            {parseMarkdownText(quote)}
+          </div>
         )}
       </div>
     </div>

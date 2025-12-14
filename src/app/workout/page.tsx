@@ -9,6 +9,7 @@ import WorkoutList from "@/components/WorkoutList";
 import { useWorkoutEntries } from "@/hooks/useWorkoutEntries";
 import { FiPlus, FiCalendar, FiChevronLeft, FiChevronRight, FiZap, FiClock, FiLoader } from "react-icons/fi";
 import { format, addDays, subDays } from "date-fns";
+import { parseMarkdownText } from "@/utils/markdownParser";
 
 export default function WorkoutPage() {
   const { user, userProfile, loading } = useAuth();
@@ -146,7 +147,7 @@ export default function WorkoutPage() {
           </div>
           
           {aiSuggestion ? (
-            <p className="text-white/90 text-sm whitespace-pre-line">{aiSuggestion}</p>
+            <div className="text-sm space-y-1">{parseMarkdownText(aiSuggestion)}</div>
           ) : (
             <p className="text-white/70 text-sm">
               Click &quot;Get Suggestion&quot; for a personalized workout recommendation based on your recent activity.
